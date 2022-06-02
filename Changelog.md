@@ -2,7 +2,8 @@
 
 #### Upcoming Photobooth release
 
-To use a preview of the upcoming Version you need to install the `Install last development version` using the `install-raspbian.sh` installer (now also works on all devices running debian / a debian based OS).  
+To use a preview of the upcoming Version you need to install the `Install last development version` using the `install-photobooth.sh` installer (now also works on all devices running debian / a debian based OS).  
+Last development version is installed by default! You can check the commit history for changes made since your installation [here](https://github.com/andi34/photobooth/commits/dev).  
 An updated FAQ can always be found at [localhost/faq](http://localhost/faq).  
 
 Please read the license notice [here](https://github.com/andi34/photobooth/blob/dev/LICENSE_NOTICE).
@@ -17,8 +18,11 @@ Please read the license notice [here](https://github.com/andi34/photobooth/blob/
     because they aren't maintained ([further information](https://github.com/andi34/photobooth/issues/64#issuecomment-1025126230))
 
 **Bugfixes**
+  - chromium: fix white screen of death on first start in kiosk mode (Raspberry Pi only)
   - livechroma: fix text formatting on error/retry
-  - api(takePic): fix error message, take picture command can be anything
+  - api(takePic):
+    - fix error message, take picture command can be anything
+    - check if picture exists: If an picture exists already, rename it before using the same filename for a new picture. This might fix an issue on collage where an retaken image isn't saved / used and should also prevent overriding an existing image by accident.
   - fix print with QR Code
   - Video preview:
     - Fix gphoto preview on retry / next collage image.
@@ -31,21 +35,33 @@ Please read the license notice [here](https://github.com/andi34/photobooth/blob/
   - FAQ: fix command to execute setup-network.sh for hotspot
   - frame/font: again allow to be located outside of photobooth source
   - config(print): add fallback to defaults if print font/frame is not defined
-  - Continue collage with keypress [#408](https://github.com/andi34/photobooth/pull/408)
+  - collage:
+    - Continue collage with keypress [#408](https://github.com/andi34/photobooth/pull/408)
+    - prevent caching of collage images with unique image name [#425](https://github.com/andi34/photobooth/pull/425)
+  - installation script:
+    - fix permissions on www-data users cachefolder and .yarnrc if exists
+    - fix use of lighttpd if php7.4 is installed
 
 **New Options**
   - Add traslate button to Adminpanel, opens Photobooth project on Crowdin
-  - Shutter animation, enabled by default [#368](https://github.com/andi34/photobooth/pull/368)
+  - UI:
+    - Shutter animation, enabled by default [#368](https://github.com/andi34/photobooth/pull/368)
+    - add config to define highlight color used on round buttons (modern style)
   - QR [#371](https://github.com/andi34/photobooth/pull/371):
     - Error correction level adjustable
-    - Print:
-      - Always print the QR onto the image instead in the right side (see **Breaking Changes**)
-      - QR size adjustable
-      - QR offset adjustable
-      - QR position adjustable
-  - Add config option to enable/disable the figure caption in the gallery view [#398](https://github.com/andi34/photobooth/pull/398)
+  - Gallery:
+    - Add config option to enable/disable the figure caption in the gallery view [#398](https://github.com/andi34/photobooth/pull/398)
   - Collage:
     - added simple 2+1 style that is to be used with a frame that fills the open space [#424](https://github.com/andi34/photobooth/pull/424)
+    - Added an option to set a placeholder (eg custom image / graphic) for one image of the collage [#424](https://github.com/andi34/photobooth/pull/436)
+  - Preview:
+    - config: allow to adjust the time to stop the gphoto preview
+  - Print:
+    - Always print the QR onto the image instead in the right side (see **Breaking Changes**)
+    - QR size adjustable
+    - QR offset adjustable
+    - QR position adjustable
+    - allow to disable rotation before print
 
 **General**
   - Import latest Crowdin translations
@@ -63,15 +79,30 @@ Please read the license notice [here](https://github.com/andi34/photobooth/blob/
   - Collage:
     - Collage code cleanup (can most likely still be improved by using php classes but this should be okay)
     - rename some collage styles (2+2 instead of 2x2 as x now always indicates pictures are reused - old name still works) [#424](https://github.com/andi34/photobooth/pull/424)
+    - Collage Images will be dynamically scaled based on a given resolution (eg 300dpi etc)[#424](https://github.com/andi34/photobooth/pull/436)
   - configsetup: add `<input type="number">` and use where possible to avoid issues on input
-  - install-raspbian:
+  - install script:
+    - install-raspbian: rename to install-photobooth.sh, photobooth works fine on debian and other debian based distributions
+    - pass options to the script (run `sudo bash install-photobooth.sh -h` to see all options)
     - ask to install Gutenprint drivers
     - make sure a new question is recognized
-    - fix permissions on yarns cachefolder and .yarnrc if exists
+    - always mention the setup choice
+    - adjust warning messages
+    - fix git installation message
+    - install latest development version via git by default (latest stable3 version can be passed to the installer via option)
+    - prevent double entry in autostart while re-running the installer
+    - allow to install gphoto2 Webcam Service 
+    - create installation log inside `/tmp/photobooth`
+    - always install latest stable gphoto2
+    - adjust package array handling
+    - 
   - gphoto: Added another way to control dslr cameras with cameracontrol.py [#386](https://github.com/andi34/photobooth/pull/386), [#387](https://github.com/andi34/photobooth/pull/387), [#393](https://github.com/andi34/photobooth/pull/393)
   - Add a docker setup for local testing and development [#397](https://github.com/andi34/photobooth/pull/397)
   - Remote buzzer:
     - Add simple GET endpoints to trigger photos / collages (to support WiFi hardware buttons) [#400](https://github.com/andi34/photobooth/pull/400)
+  - UI:
+    - sass(button): convert button size from px to em
+    - sass(modern button): adjust font awesome icon size
 
 <hr>
 
