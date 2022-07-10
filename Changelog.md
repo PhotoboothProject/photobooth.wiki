@@ -28,6 +28,7 @@ Please read the license notice [here](https://github.com/andi34/photobooth/blob/
     - Fix gphoto preview on retry / next collage image.
     - fix taking pictures from gphoto preview (**Note:** Gphoto won't be used, it's more like taking a screenshot of the Preview. Since Gphoto won't be used there's no flash light of the camera!)
     - hide video preview in background of interrupted collage
+    - fixed possible DSLR preview stop time bug [#448](https://github.com/andi34/photobooth/pull/448)
   - respect retry timeout:
     The timeout should not be a new countdown, it should be a timeout as it's name says. Retry notification will now be visible for defined time. Countdown for picture/next collage image is not touched and will be used as defined.
   - core: fix get request at countdown
@@ -41,12 +42,20 @@ Please read the license notice [here](https://github.com/andi34/photobooth/blob/
   - installation script:
     - fix permissions on www-data users cachefolder and .yarnrc if exists
     - fix use of lighttpd if php7.4 is installed
+  - stabilized rotary encoder handling [#449](https://github.com/andi34/photobooth/pull/449)
+  - email:
+    - fix wrong button text if "Store email addresses in file" is enabled [#462](https://github.com/andi34/photobooth/pull/462) (fixes [Issue #461](https://github.com/andi34/photobooth/issues/461))
+    - stop spinning loader icon once the email has been sent (fixes [Issue #453](https://github.com/andi34/photobooth/issues/453))
+  - language:
+    - fix mixed up german translation for pre- and post-photo command (fixes [Issue #451](https://github.com/andi34/photobooth/issues/451))
 
 **New Options**
   - Add traslate button to Adminpanel, opens Photobooth project on Crowdin
   - UI:
     - Shutter animation, enabled by default [#368](https://github.com/andi34/photobooth/pull/368)
     - add config to define highlight color used on round buttons (modern style)
+    - make UI and button style independent [#442](https://github.com/andi34/photobooth/pull/442)
+    - add modern squared design by @Moarqi [#440](https://github.com/andi34/photobooth/pull/440)
   - QR [#371](https://github.com/andi34/photobooth/pull/371):
     - Error correction level adjustable
   - Gallery:
@@ -56,6 +65,7 @@ Please read the license notice [here](https://github.com/andi34/photobooth/blob/
     - Added an option to set a placeholder (eg custom image / graphic) for one image of the collage [#424](https://github.com/andi34/photobooth/pull/436)
   - Preview:
     - config: allow to adjust the time to stop the gphoto preview
+    - choose to flip the preview along the X or Y axis [#465](https://github.com/andi34/photobooth/pull/465)
   - Print:
     - Always print the QR onto the image instead in the right side (see **Breaking Changes**)
     - QR size adjustable
@@ -96,13 +106,22 @@ Please read the license notice [here](https://github.com/andi34/photobooth/blob/
     - always install latest stable gphoto2
     - adjust package array handling
     - 
+  - enable-usb-sync.sh
+    - Disable reboot for silent mode (fixes [Issue #450](https://github.com/andi34/photobooth/issues/450))
+    - support other users (fixes [Issue #423](https://github.com/andi34/photobooth/issues/423))
   - gphoto: Added another way to control dslr cameras with cameracontrol.py [#386](https://github.com/andi34/photobooth/pull/386), [#387](https://github.com/andi34/photobooth/pull/387), [#393](https://github.com/andi34/photobooth/pull/393)
   - Add a docker setup for local testing and development [#397](https://github.com/andi34/photobooth/pull/397)
   - Remote buzzer:
     - Add simple GET endpoints to trigger photos / collages (to support WiFi hardware buttons) [#400](https://github.com/andi34/photobooth/pull/400)
+    - Rework option to use remotebuzzer server without GPIO and remove hidden faulty HID and softbutton implementation
   - UI:
     - sass(button): convert button size from px to em
     - sass(modern button): adjust font awesome icon size
+    - Dark UI Style by @Moarqi
+  - Email:
+    - hide checkbox to add email to database, adjust information text
+  - debloat:
+    - remove outdated update-booth.sh
 
 <hr>
 
