@@ -60,6 +60,7 @@ Please read the license notice [here](https://github.com/andi34/photobooth/blob/
     - Error correction level adjustable
   - Gallery:
     - Add config option to enable/disable the figure caption in the gallery view [#398](https://github.com/andi34/photobooth/pull/398)
+    - Add config option to enable/disable action button footer (photo, collage)
   - Collage:
     - added simple 2+1 style that is to be used with a frame that fills the open space [#424](https://github.com/andi34/photobooth/pull/424)
     - Added an option to set a placeholder (eg custom image / graphic) for one image of the collage [#424](https://github.com/andi34/photobooth/pull/436)
@@ -80,7 +81,6 @@ Please read the license notice [here](https://github.com/andi34/photobooth/blob/
     - improve readability
     - Let's start the picture process from beginning on retry.
       Also start all previews like defined at countdown.
-    - add `flip-horizontal` class for preview if needed on api.reset
     - Centralized preview start/stop functions, this helps getting a better overview of the code.
     - log error messages to console from api.errorPic
     - optimize error messages
@@ -105,7 +105,6 @@ Please read the license notice [here](https://github.com/andi34/photobooth/blob/
     - create installation log inside `/tmp/photobooth`
     - always install latest stable gphoto2
     - adjust package array handling
-    - 
   - enable-usb-sync.sh
     - Disable reboot for silent mode (fixes [Issue #450](https://github.com/andi34/photobooth/issues/450))
     - support other users (fixes [Issue #423](https://github.com/andi34/photobooth/issues/423))
