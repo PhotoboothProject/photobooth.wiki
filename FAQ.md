@@ -40,7 +40,7 @@ You've the possibility to add more parameters if needed (define ISO, exposure, w
 <hr>
 
 ### I've found a bug, how can I report?
-Please take a look at the issue page [here](https://github.com/andi34/photobooth/issues) , if your bug isn't mentioned already you can create a new issue. Please give informations detailed as possible to reproduce and analyse the problem.
+Please take a look at the issue page [here](https://github.com/PhotoboothProject/photobooth/issues) , if your bug isn't mentioned already you can create a new issue. Please give informations detailed as possible to reproduce and analyse the problem.
 
 <hr>
 
@@ -524,11 +524,11 @@ Now restart your Chromium browser.
 Photobooth joined Crowdin as localization manager, [join here](https://crowdin.com/project/photobooth) to translate Photobooth.  
 Crowdin gives a nice webinterface to make translating easy as possible. If there's different translations for a string, translator can use the vote function on suggested translations.  
 With Crowdin and your help translating we're able to get high-quality translations for all supported languages. Also it's easy to support a wider range of languages!  
-Your language is missing? Don't worry, create a [localization request here](https://github.com/andi34/photobooth/issues/new/choose) and we'll add it to the project.  
+Your language is missing? Don't worry, create a [localization request here](https://github.com/PhotoboothProject/photobooth/issues/new/choose) and we'll add it to the project.  
 
 **On v2.2.0 and older:**  
 Edit the language file inside `resources/lang/` with your favorite text editor.  
-Once you're done upload your changes and create a [pull request](https://github.com/andi34/photobooth/pulls).
+Once you're done upload your changes and create a [pull request](https://github.com/PhotoboothProject/photobooth/pulls).
 
 <hr>
 
@@ -547,20 +547,26 @@ If you would like to allow your guests to download their images without connecti
 
 The default setting is to call your wifi hotspot *Photobooth* as this is built into the Photobooth prompt for guests to download images via QR code.
 
-First head over to the hotspot directory to run the installer:
+First, make sure `iptables` package is installed:
 ```
-cd /var/www/html/vendor/rpihotspot
+sudo apt-get install iptables
 ```
+
+Now download and run the rpihotspot installer:
+```
+wget https://raw.githubusercontent.com/idev1/rpihotspot/master/setup-network.sh
+chmod +x setup-network.sh
+sudo ./setup-network.sh --install-upgrade --ap-ssid="Photobooth" --ap-password="password" --ap-password-encrypt
+--ap-country-code="CA" --ap-ip-address="10.10.10.10" --wifi-interface="wlan0"
+```
+
 There are a couple of flags you need to change from the example command below:
 
  - change `password` to your desired password, make it easy enough for guests to remember.
  - change `country code` from `CA` to your own localization.
  - keep or change the ip address `10.10.10.10`. Remember what you change it to.
 
-```
-sudo bash setup-network.sh --install-upgrade --ap-ssid="Photobooth" --ap-password="password" --ap-password-encrypt
---ap-country-code="CA" --ap-ip-address="10.10.10.10" --wifi-interface="wlan0"
-```
+
 If you run into any errors setting up your hotspot we can remove all the settings and try it again. The first time I ran this I ran into an error, I reset it using the command below, then reinstalled it. It went smoothly the second time:
 
 ```
@@ -576,7 +582,7 @@ This feature will automatically and in regular intervals copy (sync) new picture
 Use the `install-photobooth.sh` script to get the operating system setup in place.  
 **Note:** If you have declined the question to enable the USB sync file backup while running the `install-photobooth.sh` you need to run the following commands to get the operating system setup done:
 ```
-wget https://raw.githubusercontent.com/andi34/photobooth/dev/enable-usb-sync.sh
+wget https://raw.githubusercontent.com/PhotoboothProject/photobooth/dev/enable-usb-sync.sh
 sudo bash enable-usb-sync.sh
 
 ```

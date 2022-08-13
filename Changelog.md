@@ -3,15 +3,17 @@
 #### Upcoming Photobooth release
 
 To use a preview of the upcoming Version you need to install the `Install last development version` using the `install-photobooth.sh` installer (now also works on all devices running debian / a debian based OS).  
-Last development version is installed by default! You can check the commit history for changes made since your installation [here](https://github.com/andi34/photobooth/commits/dev).  
+Last development version is installed by default! You can check the commit history for changes made since your installation [here](https://github.com/PhotoboothProject/photobooth/commits/dev).  
 An updated FAQ can always be found at [localhost/faq](http://localhost/faq).  
 
-Please read the license notice [here](https://github.com/andi34/photobooth/blob/dev/LICENSE_NOTICE).
+Please read the license notice [here](https://github.com/PhotoboothProject/photobooth/blob/dev/LICENSE_NOTICE).
 
 **Security**
   - Security advice added to the README and welcome page [#376](https://github.com/andi34/photobooth/pull/376)
 
 **Breaking changes**
+  - Source code moved to [https://github.com/PhotoboothProject/photobooth](https://github.com/PhotoboothProject/photobooth),  
+    old Releases etc. will still be available at [https://github.com/andi34/photobooth](https://github.com/andi34/photobooth)
   - QR code is now printed onto the image instead on the right side to not break the image ratio,  
     new options have been added for best user experience (see **New Options** for details)
   - Remove Greek, Polish and Spanish from Language options
@@ -41,13 +43,15 @@ Please read the license notice [here](https://github.com/andi34/photobooth/blob/
     - prevent caching of collage images with unique image name [#425](https://github.com/andi34/photobooth/pull/425)
   - installation script:
     - fix permissions on www-data users cachefolder and .yarnrc if exists
-    - fix use of lighttpd if php7.4 is installed
+    - fix and improve use of lighttpd and nginx [#477](https://github.com/andi34/photobooth/pull/477)
   - stabilized rotary encoder handling [#449](https://github.com/andi34/photobooth/pull/449)
   - email:
     - fix wrong button text if "Store email addresses in file" is enabled [#462](https://github.com/andi34/photobooth/pull/462) (fixes [Issue #461](https://github.com/andi34/photobooth/issues/461))
     - stop spinning loader icon once the email has been sent (fixes [Issue #453](https://github.com/andi34/photobooth/issues/453))
   - language:
     - fix mixed up german translation for pre- and post-photo command (fixes [Issue #451](https://github.com/andi34/photobooth/issues/451))
+  - admin:
+    - fix Deprecated Passing null to parameter error on PHP8
 
 **New Options**
   - Add traslate button to Adminpanel, opens Photobooth project on Crowdin
@@ -66,7 +70,7 @@ Please read the license notice [here](https://github.com/andi34/photobooth/blob/
     - Added an option to set a placeholder (eg custom image / graphic) for one image of the collage [#424](https://github.com/andi34/photobooth/pull/436)
   - Preview:
     - config: allow to adjust the time to stop the gphoto preview
-    - choose to flip the preview along the X or Y axis [#465](https://github.com/andi34/photobooth/pull/465)
+    - choose to flip the preview along the X or Y axis [#465](https://github.com/andi34/photobooth/pull/465), fixup [#476](https://github.com/andi34/photobooth/pull/476)
   - Print:
     - Always print the QR onto the image instead in the right side (see **Breaking Changes**)
     - QR size adjustable
@@ -105,6 +109,11 @@ Please read the license notice [here](https://github.com/andi34/photobooth/blob/
     - create installation log inside `/tmp/photobooth`
     - always install latest stable gphoto2
     - adjust package array handling
+    - allow to pass PHP Version to install
+    - detect installed webbrowser and create autostart file depending on it
+    - skip Desktop related config if _lxde_ is not installed
+    - avoid Chrome/Chromium asking for password to unlock keyring
+resources: 
   - enable-usb-sync.sh
     - Disable reboot for silent mode (fixes [Issue #450](https://github.com/andi34/photobooth/issues/450))
     - support other users (fixes [Issue #423](https://github.com/andi34/photobooth/issues/423))
@@ -117,6 +126,8 @@ Please read the license notice [here](https://github.com/andi34/photobooth/blob/
     - sass(button): convert button size from px to em
     - sass(modern button): adjust font awesome icon size
     - Dark UI Style by @Moarqi
+    - replace default background
+    - add clouds background images
   - Email:
     - hide checkbox to add email to database, adjust information text
   - debloat:

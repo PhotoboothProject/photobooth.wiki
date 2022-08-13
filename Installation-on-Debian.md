@@ -6,7 +6,7 @@ The installation script is intendet to work on Raspberry Pi OS based on Debian b
 **Note:** If you are using an older version of Rasperry Pi OS or Debian / Debian based distribution Node.js v12.22.x will be installed if needed!  
 
 ```
-wget https://raw.githubusercontent.com/andi34/photobooth/dev/install-photobooth.sh
+wget https://raw.githubusercontent.com/PhotoboothProject/photobooth/dev/install-photobooth.sh
 sudo bash install-photobooth.sh
 ```
 On a Raspberry Pi, a username is needed to install all Pi specific options. Your OS username can be passed by the `-u` flag to the installer.  
@@ -199,7 +199,7 @@ Get the Photobooth source:
 cd /var/www/
 sudo -u www-data -s
 rm -r html/*
-git clone https://github.com/andi34/photobooth html
+git clone https://github.com/PhotoboothProject/photobooth html
 cd /var/www/html
 git submodule update --init
 yarn install

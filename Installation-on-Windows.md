@@ -5,7 +5,7 @@
 - Download PHP 7.3.x or PHP 7.4.x (VC15 x64 Thread Safe): https://windows.php.net/download
 - Download Digicamcontrol: http://digicamcontrol.com/download
 - Download Notepad++: https://notepad-plus-plus.org/downloads
-- Download latest Photobooth release: https://github.com/andi34/photobooth/releases
+- Download latest Photobooth release: https://github.com/PhotoboothProject/photobooth/releases
 
 ### Install & extract needed Software
 - Install Notepad++
@@ -37,7 +37,7 @@ LoadModule php7_module "C:/php/php7apache2_4.dll"
 
 PHPIniDir "C:/php"
 ```
-For reference see [f260b49](https://github.com/andi34/photobooth/commit/f260b49d2029825d33eb9d35ceda3f19423418db)
+For reference see [f260b49](https://github.com/PhotoboothProject/photobooth/commit/f260b49d2029825d33eb9d35ceda3f19423418db)
 
 
 Inside `C:\Apache24\htdocs` add a new file called `info.php` and add the following content:  
@@ -61,7 +61,7 @@ Find `;extension=fileinfo` and remove the `;` in front of the line.
 Find `;extension=gd2` and remove the `;` in front of the line.  
 Find `;extension_dir = "ext"` and remove the `;` in front of the line and change it to `extension_dir = "C:/php/ext"`.
 
-For reference see [ff4259a](https://github.com/andi34/photobooth/commit/ff4259aece2094922c1d9b8fc2825fb44a710560)
+For reference see [ff4259a](https://github.com/PhotoboothProject/photobooth/commit/ff4259aece2094922c1d9b8fc2825fb44a710560)
 
 ### Start Apache Server
 Go to `C:\Apache24` and right click on the cmd.bat, choose "Run as administrator":  

@@ -52,7 +52,7 @@ View all version changes [here](changelog).
 ## Clone this Wiki
 Get a copy of this Wiki to always have the FAQ, Changelog etc. with you. Run the following command from your Terminal:
 
-`git clone https://github.com/andi34/photobooth.wiki.git`
+`git clone https://github.com/PhotoboothProject/photobooth.wiki.git`
 
 To update your local Wiki copy with latest changes you only need to run `git pull` from Terminal.
 
@@ -60,13 +60,13 @@ To update your local Wiki copy with latest changes you only need to run `git pul
 Clone the Photobooth project from github and make changes to the `wiki` branch. Run the following command from your Terminal:
 
 ```
-git clone https://github.com/andi34/photobooth.git
+git clone https://github.com/PhotoboothProject/photobooth.git
 cd photobooth
 git fetch origin
 git checkout origin/wiki
 ```
 
-Make your changes, upload them to your fork and create a [pull request](https://github.com/andi34/photobooth/pulls).
+Make your changes, upload them to your fork and create a [pull request](https://github.com/PhotoboothProject/photobooth/pulls).
 
 
 #### Wiki History

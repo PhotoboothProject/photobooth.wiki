@@ -1,5 +1,5 @@
-[Home](https://github.com/andi34/photobooth/wiki)
+[Home](Home)
 
-[Installation](https://github.com/andi34/photobooth/wiki#installation)
+[Installation](installation)
 
-[FAQ - Frequently asked questions](https://github.com/andi34/photobooth/wiki/FAQ)
+[FAQ - Frequently asked questions](FAQ)
