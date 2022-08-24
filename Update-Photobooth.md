@@ -8,42 +8,14 @@ To update from an old version to v2.x or to v3.x it's recommend to [make a clean
 
 **If you have the git-version of Photobooth installed:**
 
-Make sure you have no local changes, else make sure to commit them (`git add --all && git commit -a -m "my local changes"`) and keep them in a backup branch you can return to later if needed (`git checkout -b mybackupbranch`).
-
-Run below commands in your terminal:
+First, make sure there's no old installer available:  
 ```
-sudo -u www-data -s
-cd /var/www/html
-git fetch origin
-git checkout origin/stable3
-git submodule update --init
-yarn install
-yarn build
-exit
+rm -f install-photobooth.sh
 ```
 
-**If you're coming from a different fork of Photobooth (git-version)**
-
-Make sure you have no local changes, else make sure to commit them (`git add --all && git commit -am "my local changes"`) and keep them in a backup branch you can return to later if needed (`git checkout -b mybackupbranch`).
-
-Run below commands in your terminal:
+To update an existing Photobooth-Installation via git, run below commands in your terminal:  
 ```
-sudo -u www-data -s
-cd /var/www/html
-```
-
-Next you need to add this repository as remote:
-```
-git remote add PhotoboothProject https://github.com/PhotoboothProject/photobooth.git
-```
-
-Now fetch the sources, checkout the right branch, install dependencies and build needed files:
-```
-git fetch PhotoboothProject
-git checkout PhotoboothProject/stable3
-git submodule update --init
-yarn install
-yarn build
-exit
+wget https://raw.githubusercontent.com/PhotoboothProject/photobooth/dev/install-photobooth.sh
+sudo bash install-photobooth.sh --update
 ```
 
