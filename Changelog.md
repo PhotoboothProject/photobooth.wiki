@@ -10,6 +10,7 @@ Please read the license notice [here](https://github.com/PhotoboothProject/photo
 
 **Security**
   - Security advice added to the README and welcome page [#376](https://github.com/andi34/photobooth/pull/376)
+  - PHPMailer: update to v6.6.3
 
 **Breaking changes**
   - Source code moved to [https://github.com/PhotoboothProject/photobooth](https://github.com/PhotoboothProject/photobooth),  
@@ -18,6 +19,8 @@ Please read the license notice [here](https://github.com/PhotoboothProject/photo
     new options have been added for best user experience (see **New Options** for details)
   - Remove Greek, Polish and Spanish from Language options
     because they aren't maintained ([further information](https://github.com/andi34/photobooth/issues/64#issuecomment-1025126230))
+  - Collage: layout's changed slightly (positions and image size now get calculated depending on defined api). Existing frames might not fit anymore and need to be updated.
+  - vendor: remove rpihotspot from repo (it's still available on github, but we don't need it as a direct dependencie for Photobooth)
 
 **Bugfixes**
   - chromium: fix white screen of death on first start in kiosk mode (Raspberry Pi only)
@@ -26,11 +29,13 @@ Please read the license notice [here](https://github.com/PhotoboothProject/photo
     - fix error message, take picture command can be anything
     - check if picture exists: If an picture exists already, rename it before using the same filename for a new picture. This might fix an issue on collage where an retaken image isn't saved / used and should also prevent overriding an existing image by accident.
   - fix print with QR Code
-  - Video preview:
+  - Video preview [#448](https://github.com/andi34/photobooth/pull/448), [#476](https://github.com/andi34/photobooth/pull/476):
     - Fix gphoto preview on retry / next collage image.
     - fix taking pictures from gphoto preview (**Note:** Gphoto won't be used, it's more like taking a screenshot of the Preview. Since Gphoto won't be used there's no flash light of the camera!)
     - hide video preview in background of interrupted collage
-    - fixed possible DSLR preview stop time bug [#448](https://github.com/andi34/photobooth/pull/448)
+    - fixed possible DSLR preview stop time bug
+    - fixed bug: preview['flip'] was saved but not reloaded. So if the correct setting should be retained it needed to be set every time.
+    - fixed bug: in the background of the continuos collage image preview the gphoto2 preview (without bsm) continued to run visibly
   - respect retry timeout:
     The timeout should not be a new countdown, it should be a timeout as it's name says. Retry notification will now be visible for defined time. Countdown for picture/next collage image is not touched and will be used as defined.
   - core: fix get request at countdown
@@ -44,14 +49,16 @@ Please read the license notice [here](https://github.com/PhotoboothProject/photo
   - installation script:
     - fix permissions on www-data users cachefolder and .yarnrc if exists
     - fix and improve use of lighttpd and nginx [#477](https://github.com/andi34/photobooth/pull/477)
+    - install `curl` (and `raspberrypi-kernel-headers` for PiOS) early enough to be used
   - stabilized rotary encoder handling [#449](https://github.com/andi34/photobooth/pull/449)
   - email:
     - fix wrong button text if "Store email addresses in file" is enabled [#462](https://github.com/andi34/photobooth/pull/462) (fixes [Issue #461](https://github.com/andi34/photobooth/issues/461))
     - stop spinning loader icon once the email has been sent (fixes [Issue #453](https://github.com/andi34/photobooth/issues/453))
   - language:
     - fix mixed up german translation for pre- and post-photo command (fixes [Issue #451](https://github.com/andi34/photobooth/issues/451))
-  - admin:
-    - fix Deprecated Passing null to parameter error on PHP8
+  - PHP8:
+    - fix Deprecated Passing null to parameter error
+    - fix Implicit conversion from float (number) to int loses precision
 
 **New Options**
   - Add traslate button to Adminpanel, opens Photobooth project on Crowdin
@@ -71,12 +78,26 @@ Please read the license notice [here](https://github.com/PhotoboothProject/photo
   - Preview:
     - config: allow to adjust the time to stop the gphoto preview
     - choose to flip the preview along the X or Y axis [#465](https://github.com/andi34/photobooth/pull/465), fixup [#476](https://github.com/andi34/photobooth/pull/476)
+    - specify how the preview should be resized to fit:  
+      This setting uses the css _object-fit_ property which is used to specify how the preview should be resized to fit.  
+      The following options are available:
+      - _fill_ - The image is resized to fill the given dimension. If necessary, the image will be stretched or squished to fit.
+      - _contain_ - The image keeps its aspect ratio, but is resized to fit within the given dimension.
+      - _cover_ - The image keeps its aspect ratio and fills the given dimension. The image will be clipped to fit.
+      - _none_ - The image is not resized.
+      - _scale-down_- the image is scaled down to the smallest version of none or contain.
+    - allow to set _background-size_ to _cover_ on URL preview
+    - Improve preview handling [#6](https://github.com/PhotoboothProject/photobooth/pull/6)
   - Print:
     - Always print the QR onto the image instead in the right side (see **Breaking Changes**)
     - QR size adjustable
     - QR offset adjustable
     - QR position adjustable
     - allow to disable rotation before print
+  - Countdown:
+    - allow using a customizable image instead of cheese message if shutter animation is used [#4](https://github.com/PhotoboothProject/photobooth/pull/4)
+  - Post picture command:
+    - Passes the Filename (doesn't include the full path!) to the _post-cmd_. This can be used e.g. to manipulate the Image (e.g. with Imagemagick) after the Picture was taken.
 
 **General**
   - Import latest Crowdin translations
@@ -94,7 +115,8 @@ Please read the license notice [here](https://github.com/PhotoboothProject/photo
     - Collage code cleanup (can most likely still be improved by using php classes but this should be okay)
     - rename some collage styles (2+2 instead of 2x2 as x now always indicates pictures are reused - old name still works) [#424](https://github.com/andi34/photobooth/pull/424)
     - Collage Images will be dynamically scaled based on a given resolution (eg 300dpi etc)[#424](https://github.com/andi34/photobooth/pull/436)
-  - configsetup: add `<input type="number">` and use where possible to avoid issues on input
+  - configsetup:
+    - add `<input type="number">` and use where possible to avoid issues on input
   - install script:
     - install-raspbian: rename to install-photobooth.sh, photobooth works fine on debian and other debian based distributions
     - pass options to the script (run `sudo bash install-photobooth.sh -h` to see all options)
@@ -109,15 +131,31 @@ Please read the license notice [here](https://github.com/PhotoboothProject/photo
     - create installation log inside `/tmp/photobooth`
     - always install latest stable gphoto2
     - adjust package array handling
-    - allow to pass PHP Version to install
+    - Add new parameter to setup the php version [#477](https://github.com/andi34/photobooth/pull/477)
+    - Webserver [#477](https://github.com/andi34/photobooth/pull/477):
+      - Apply PHP Version for nginx and lighttpd
+      - Fix (improve) nginx / lighttpd service startup
+      - Fix client_max_body_size problems on nginx
     - detect installed webbrowser and create autostart file depending on it
+      - The following browser can be detected: _chromium-browser_ , _google-chrome_ , _google-chrome-stable_ , google-chrome-beta_ , _firefox_
     - skip Desktop related config if _lxde_ is not installed
     - avoid Chrome/Chromium asking for password to unlock keyring
-resources: 
+    - run apt upgrade instead apt dist-upgrade:  
+      Users might have come to rely on packages that were installed implicitly because of other (explicitly installed) packages' dependency on them. Thus the packaging system cannot be aware of a user/administrator desire to retain certain functionality that might otherwise be removed via dist-upgrade.
+    - fix permission on hidden files and folder
+    - seperate general and pi specific permissions
+    - ignore filemode changes on git install
+    - Check for internet connection (we can't install without an internet connection)
+    - *allow to run an update on git installation:*
+      - to update to latest development version please run `sudo bash install-photobooth.sh --update`  
+      If local changes are detected, the installer can try to apply those changes after the update was completed. If the changes can not be applied after update, your local changes will be kept inside a backup branch and can be applied manually again (you might need to resolve conflicts because of source changes).  
+      If local changes are detected, the installer will abort on silent install. You can re-run the update-process without the `-s` flag and confirm backing up your local changes for update.  
+    - mention to clear Browser Cache on Update
   - enable-usb-sync.sh
     - Disable reboot for silent mode (fixes [Issue #450](https://github.com/andi34/photobooth/issues/450))
     - support other users (fixes [Issue #423](https://github.com/andi34/photobooth/issues/423))
-  - gphoto: Added another way to control dslr cameras with cameracontrol.py [#386](https://github.com/andi34/photobooth/pull/386), [#387](https://github.com/andi34/photobooth/pull/387), [#393](https://github.com/andi34/photobooth/pull/393)
+  - gphoto:
+    - Added another way to control dslr cameras with cameracontrol.py [#386](https://github.com/andi34/photobooth/pull/386), [#387](https://github.com/andi34/photobooth/pull/387), [#393](https://github.com/andi34/photobooth/pull/393)
   - Add a docker setup for local testing and development [#397](https://github.com/andi34/photobooth/pull/397)
   - Remote buzzer:
     - Add simple GET endpoints to trigger photos / collages (to support WiFi hardware buttons) [#400](https://github.com/andi34/photobooth/pull/400)
@@ -132,6 +170,17 @@ resources:
     - hide checkbox to add email to database, adjust information text
   - debloat:
     - remove outdated update-booth.sh
+  - Video preview:
+    - minor change: don't display "please wait" text for interrupted collage when the selection is shown on screen [#476](https://github.com/andi34/photobooth/pull/476)
+  - sass/css:
+    - video preview:
+      - simplify rules
+      - adjust position and video handling
+  - scripts(pack-build):
+    - remove unavailable files
+    - add missing node_modules dependencies
+  - admin:
+    - hide experimental updater, instead use the _install-photobooth.sh_ to update
 
 <hr>
 
